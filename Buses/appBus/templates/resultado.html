@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Bus Registrado - Éxito{% endblock %}
+
+{% block content %}
+<div
+    class="glass rounded-2xl shadow-2xl p-8 transform transition-all duration-300 animate-fade-in text-center relative overflow-hidden">
+    <!-- Success Icon Background -->
+    <div
+        class="absolute -top-10 -right-10 w-40 h-40 bg-green-200 rounded-full mix-blend-multiply filter blur-2xl opacity-50">
+    </div>
+
+    <div class="mb-8 flex justify-center">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-2 shadow-inner">
+            <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+    </div>
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">¡Registro Exitoso!</h1>
+    <p class="text-gray-600 mb-8 font-light">La unidad se ha guardado correctamente en la base de datos.</p>
+
+    <div class="space-y-4 text-left">
+        <div
+            class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex items-center justify-between group hover:bg-white/80 transition-colors">
+            <span class="text-sm font-medium text-gray-500">Número de Bus</span>
+            <span class="text-xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">#{{ numero_bus
+                }}</span>
+        </div>
+
+        <div
+            class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex items-center justify-between group hover:bg-white/80 transition-colors">
+            <span class="text-sm font-medium text-gray-500">Color</span>
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 rounded-full border border-gray-200 shadow-sm"
+                    style="background-color: {{ color }};"></div>
+                <span class="text-xl font-bold text-gray-800">{{ color }}</span>
+            </div>
+        </div>
+
+        <div
+            class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex items-center justify-between group hover:bg-white/80 transition-colors">
+            <span class="text-sm font-medium text-gray-500">Capacidad</span>
+            <span class="text-xl font-bold text-gray-800">{{ capacidad }} <span
+                    class="text-sm font-normal text-gray-500">Pasajeros</span></span>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <a href="{% url 'inicio' %}"
+            class="block w-full bg-white text-indigo-600 border-2 border-indigo-100 hover:border-indigo-600 hover:text-indigo-700 font-bold py-3 px-4 rounded-xl transition-all duration-200">
+            Registrar Otro Bus
+        </a>
+    </div>
+</div>
+{% endblock %}
